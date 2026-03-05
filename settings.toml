@@ -1,0 +1,16 @@
+# FunHouse Environment Display - Configuration
+# Copy this file to your CIRCUITPY drive and fill in your credentials.
+# NEVER commit real credentials to version control!
+
+# WiFi credentials (required)
+CIRCUITPY_WIFI_SSID = "your-wifi-ssid"
+CIRCUITPY_WIFI_PASSWORD = "your-wifi-password"
+
+# Adafruit IO credentials (required for time sync)
+# Get these from https://io.adafruit.com/ - click the key icon
+AIO_USERNAME = "your-adafruit-io-username"
+AIO_PASSWORD = "your-adafruit-io-key"
+
+# Timezone for Adafruit IO time service
+# See http://worldtimeapi.org/timezones for valid values
+TIMEZONE = "America/New_York"

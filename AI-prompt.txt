@@ -1,0 +1,27 @@
+# FunHouse Environment Display - AI Assistance Prompt
+
+Use this prompt when asking an AI assistant to help with this project:
+
+---
+
+I'm working on a CircuitPython 9 project for the Adafruit FunHouse board. The program:
+
+1. Connects to local WiFi using credentials from settings.toml
+2. Fetches the current time from Adafruit IO on startup and at the start of each hour
+3. Reads built-in sensors: temperatures (AHT20, DPS310), humidity, pressure, and light (photoresistor)
+4. Displays the time and sensor values on the built-in TFT display every 5 seconds
+5. Enters light sleep between display updates to reduce power
+
+Key technical details:
+- Board: Adafruit FunHouse (ESP32-S2 with display, sensors, WiFi)
+- CircuitPython version: 9.x
+- WiFi: FunHouse network.connect() (reads credentials from settings.toml)
+- Time: FunHouse network.get_local_time() (uses Adafruit IO Time service internally)
+- Sensors: AHT20 temp via funhouse.peripherals._aht20.temperature, DPS310 temp via funhouse.peripherals._dps310.temperature, funhouse.peripherals.relative_humidity, funhouse.peripherals.pressure, funhouse.peripherals.light
+- Display: funhouse.add_text() and funhouse.set_text() for labels; default_bg=0x0F0F00, scale=2
+- Power: funhouse.enter_light_sleep(LIGHT_SLEEP_SECONDS) between updates
+- Config: DISPLAY_UPDATE_INTERVAL (5), LIGHT_SLEEP_SECONDS (10), TIME_SYNC_ON_HOUR, USE_FAHRENHEIT, TEMPERATURE_OFFSET_C (5.6 for self-heating compensation)
+
+The project files are: code.py, settings.toml, README.md
+
+---
